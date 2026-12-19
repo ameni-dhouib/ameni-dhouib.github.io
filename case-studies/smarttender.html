@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartTender case study · Ameni Dhouib</title>
+  <meta name="description" content="SmartTender reads the tenders published on TUNEPS, Tunisia&#x27;s e-procurement portal, scores each one against a company&#x27;s profile, checks the conditions that decide whether the company can bid at all, and explains every verdict. For the ones worth answering, it writes a first draft of the technical proposal.">
+  <meta property="og:title" content="SmartTender case study · Ameni Dhouib">
+  <meta property="og:description" content="Which public tenders is a company actually eligible for?">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230f172a'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='white' text-anchor='middle'%3EAD%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var s = localStorage.getItem("theme");
+      var dark = s ? s === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      if (dark) document.documentElement.classList.add("dark");
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <!-- icon sprite (Lucide icons, ISC licence) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+      <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path pathLength="1" d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path pathLength="1" d="m9 11 3 3L22 4"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+      <symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol>
+      <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+      <symbol id="i-recycle" viewBox="0 0 24 24"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="owner" href="../index.html">Ameni Dhouib</a>
+      <nav aria-label="Sections">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../index.html#certificates">Certificates</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-icon" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="ic ic-moon"><use href="#i-moon"/></svg>
+          <svg class="ic ic-sun"><use href="#i-sun"/></svg>
+        </button>
+        <a class="btn btn-outline btn-sm" href="../assets/Ameni-Dhouib-CV.pdf" download>
+          <svg class="ic"><use href="#i-download"/></svg> CV
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="cs">
+    <article class="container">
+      <a class="cs-back" href="../index.html#p-smarttender"><svg class="ic"><use href="#i-arrow-left"/></svg> All projects</a>
+      <p><span class="cs-kicker">Case study</span></p>
+      <h1>SmartTender</h1>
+      <p class="cs-question">Which public tenders is a company actually eligible for?</p>
+      <p class="cs-lead">SmartTender reads the tenders published on TUNEPS, Tunisia's e-procurement portal, scores each one against a company's profile, checks the conditions that decide whether the company can bid at all, and explains every verdict. For the ones worth answering, it writes a first draft of the technical proposal.</p>
+      <div class="cs-actions">
+
+      </div>
+
+      <dl class="cs-facts"><div class="card"><dt>Data</dt><dd>Live tenders from the public API of TUNEPS, in French and Arabic</dd></div><div class="card"><dt>Methods</dt><dd>LLM triage with JSON-schema output, fixed eligibility rules, keyword fallback</dd></div><div class="card"><dt>Stack</dt><dd>Python, FastAPI, Gemini API, SQLite, HTML/CSS/JavaScript, pytest</dd></div></dl>
+      <div class="cs-stats"><div class="card cs-stat"><p class="v">200</p><p class="l">open tenders screened in one run</p></div><div class="card cs-stat"><p class="v">4</p><p class="l">eligibility rules, each shown with its reason</p></div><div class="card cs-stat"><p class="v">25</p><p class="l">titles scored per model call</p></div><div class="card cs-stat"><p class="v">3</p><p class="l">verdicts: study, check, set aside</p></div></div>
+
+      <figure class="cs-shot">
+        <a href="../assets/case-studies/smarttender-review.webp" target="_blank" rel="noopener" aria-label="Open the full-size image: SmartTender dashboard listing five tenders to check, with a tender for five lots of computer equipment open on the right: its score, the reason, four participation conditions and the lots"><img src="../assets/case-studies/smarttender-review.webp" width="1600" height="1000" loading="lazy" alt="SmartTender dashboard listing five tenders to check, with a tender for five lots of computer equipment open on the right: its score, the reason, four participation conditions and the lots"></a>
+        <figcaption>The review dashboard, running on my laptop on 20 December 2026 with real tenders from TUNEPS, in offline mode (no Gemini key). On the right: why the tender scored 35, the four conditions (the budget is not published, so it shows as unknown), and its five lots.</figcaption>
+      </figure>
+
+      <div class="cs-body">
+        <h2>The problem</h2>
+        <p>Tunisian public buyers publish their tenders on TUNEPS, the national e-procurement portal: about thirty new ones a day, and close to 700 open at any time. A small company that wants to sell to the state has to read them all to find the few it can win. Most are out of scope (roadworks, food, medicines), and many in-scope ones are still out of reach: the deadline is too close, the budget too large, or the bid bond (caution) too high.</p>
+        <p>SmartTender reads the portal for the company and answers one question for each tender: can we realistically answer this one, and why?</p>
+
+        <h2>How it decides</h2>
+        <ol class="cs-steps">
+          <li><strong>Read only what is still open.</strong> SmartTender calls the portal's public JSON API and asks only for tenders whose deadline leaves enough days to prepare a bid. While building it I found that the API's <code>offSet</code> field is a page number, not a row offset; reading it as an offset silently returned old, closed tenders.</li>
+          <li><strong>Triage on the title.</strong> Each title is scored from 0 to 100 against the company profile, in French and Arabic. Gemini scores 25 titles in one call to keep the cost low. Below the cut-off, a tender is set aside without loading its details.</li>
+          <li><strong>Load the details, then apply fixed rules.</strong> For the rest, SmartTender loads the lots, the estimated budget and the kind of purchase, and checks four rules that do not depend on a model: days left, a kind of purchase the company works in, a budget within its capacity, and a bid bond it can provide. Missing data never rejects a tender: it is shown as unknown, because a budget that is not published is not a budget that is too high.</li>
+          <li><strong>A second look.</strong> If every rule passes, Gemini rates the tender again with its lots and says what fits and what is missing.</li>
+          <li><strong>A verdict with its reasons.</strong> Each tender ends as <em>À étudier</em>, <em>À vérifier</em> or <em>Écarté</em>, and the dashboard shows every rule with a tick, a cross or a question mark, so a person can disagree with the machine in a few seconds.</li>
+        </ol>
+        <p>The rules come after the model on purpose. A language model is good at reading a messy title in two languages; it is not the right tool to compare 25,500 with 30,000. Splitting the two keeps every rejection explainable.</p>
+      <figure class="cs-shot">
+        <a href="../assets/case-studies/smarttender-rejected.webp" target="_blank" rel="noopener" aria-label="Open the full-size image: SmartTender dashboard, Écartés tab: a tender for repair works on a wastewater outfall with a keyword score of 45, rejected by the rule on the kind of purchase while the deadline, budget and bid bond rules pass"><img src="../assets/case-studies/smarttender-rejected.webp" width="1600" height="1000" loading="lazy" alt="SmartTender dashboard, Écartés tab: a tender for repair works on a wastewater outfall with a keyword score of 45, rejected by the rule on the kind of purchase while the deadline, budget and bid bond rules pass"></a>
+        <figcaption>A tender set aside by a rule, not by the model: its title shares words with the profile, but it is civil works, which the company does not do. The other three rules pass and say so.</figcaption>
+      </figure>
+
+        <h2>From a tender to a draft</h2>
+        <p>For a tender worth answering, one button writes a first draft of the technical proposal in French, in six parts: understanding of the need, proposed solution lot by lot, method and schedule, team, similar references, and the points to check in the tender documents before submitting. The model is told to use only facts from the company profile and to write <code>[À COMPLÉTER]</code> wherever information is missing, never an invented price, certificate or reference. The draft is edited in the dashboard and downloaded as Markdown; nothing is ever sent anywhere.</p>
+      <figure class="cs-shot">
+        <a href="../assets/case-studies/smarttender-draft.webp" target="_blank" rel="noopener" aria-label="Open the full-size image: SmartTender proposal draft for a tender of five lots of computer equipment, with the buyer, object, deadline and lots filled in and the other sections marked to complete"><img src="../assets/case-studies/smarttender-draft.webp" width="920" height="1200" loading="lazy" alt="SmartTender proposal draft for a tender of five lots of computer equipment, with the buyer, object, deadline and lots filled in and the other sections marked to complete"></a>
+        <figcaption>A draft in offline mode: the structure and the tender's own data, with every section left for a person to write.</figcaption>
+      </figure>
+
+        <h2>Where it stands</h2>
+        <ul>
+          <li><strong>Tested:</strong> the portal client, the rules and the dashboard, on 200 real tenders open on 20 December 2026, plus unit tests on every rule and verdict.</li>
+          <li><strong>Not yet measured:</strong> the Gemini scoring. The screenshots on this page come from the offline mode, which replaces Gemini with keyword matching and a template. It is deliberately simple and it shows: it ranks "computer equipment" at 35 and misses tenders whose titles use other words. The next step is to label a set of real tenders by hand and measure how often the Gemini triage agrees.</li>
+          <li><strong>Not read yet:</strong> the tender documents (cahier des charges), where the real participation conditions are. Reading those PDFs is the step after that.</li>
+          <li>The company profile used here is a fictional example of a small software company in Sfax.</li>
+        </ul>
+
+      </div>
+
+      <nav class="cs-next" aria-label="More case studies">
+        <a class="cs-back" href="../index.html#projects"><svg class="ic"><use href="#i-arrow-left"/></svg> Back to all projects</a>
+        <div><p class="label">Next case study</p><a class="next-link" href="pulseguard.html">PulseGuard <svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <p class="footer-name">Ameni Dhouib</p>
+        <p class="footer-copy">&copy; 2026 Ameni Dhouib. All rights reserved.</p>
+      </div>
+      <div class="footer-icons">
+        <a href="https://github.com/ameni-dhouib" target="_blank" rel="noopener" aria-label="GitHub profile"><svg class="ic ic-lg"><use href="#i-github"/></svg></a>
+        <a href="https://www.linkedin.com/in/ameni-dhouib-10a6b52a2/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg class="ic ic-lg"><use href="#i-linkedin"/></svg></a>
+        <a href="mailto:adhouib02@gmail.com" aria-label="Send an email"><svg class="ic ic-lg"><use href="#i-mail"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <script src="../case.js" defer></script>
+</body>
+</html>
