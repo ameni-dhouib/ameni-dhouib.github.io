@@ -244,12 +244,7 @@
           </article>
 
           <article class="card project reveal" id="p-factorymind">
-            <div class="media media-code" aria-hidden="true"><pre><span class="c">&gt; How many alerts did each pump raise?</span>
-SELECT ?tag (COUNT(?a) AS ?alerts) WHERE {
-  ?a a sf:AlertEpisode ; sf:raisedOn ?m .
-  ?m sf:tag ?tag .
-} GROUP BY ?tag ORDER BY DESC(?alerts)
-<span class="c">P-101  69   P-102  20   P-202  17</span></pre></div>
+            <div class="media media-shot"><img src="assets/thumb-factorymind.webp" width="960" height="540" loading="lazy" alt="FactoryMind answering &quot;Which pump had the most false alarms?&quot; with the SPARQL query it wrote and the result: P-101, 31 false alarms"></div>
             <div class="card-body">
               <h3>FactoryMind</h3>
               <p class="project-q">Can an engineer ask a factory a question in plain English?</p>
@@ -288,7 +283,7 @@ SELECT ?tag (COUNT(?a) AS ?alerts) WHERE {
           </article>
 
           <article class="card project reveal" id="p-greenbin">
-            <div class="media media-icon" aria-hidden="true"><svg class="ic"><use href="#i-recycle"/></svg><span>Municipality of Sfax</span></div>
+            <div class="media media-shot"><img src="assets/thumb-greenbin.webp" width="960" height="540" loading="lazy" alt="GreenBin map of central Sfax with bins coloured by fill level and a road route through four full bins"></div>
             <div class="card-body">
               <h3>GreenBin</h3>
               <p class="project-q">Why send a truck to a bin that is still half empty?</p>
@@ -299,7 +294,7 @@ SELECT ?tag (COUNT(?a) AS ?alerts) WHERE {
           </article>
 
           <article class="card project reveal" id="p-smarttender">
-            <div class="media media-icon" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg><span>ARSII AI Night Challenge 2025</span></div>
+            <div class="media media-shot"><img src="assets/thumb-smarttender.webp" width="960" height="540" loading="lazy" alt="SmartTender dashboard listing public tenders to check, with the score, reason and participation conditions of the selected one"></div>
             <div class="card-body">
               <h3>SmartTenderAI</h3>
               <p class="project-q">Which public tenders is a company actually eligible for?</p>
