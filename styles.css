@@ -255,7 +255,7 @@ h3 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
 /* Certificates */
 .cert-grid { display: grid; gap: 2rem; }
 @media (min-width: 768px) { .cert-grid { grid-template-columns: repeat(3, 1fr); } }
-.cert .media { aspect-ratio: 16 / 7; }
+.cert .media { aspect-ratio: 16 / 9; }
 .competitions { margin-top: 2rem; }
 
 /* Contact */
