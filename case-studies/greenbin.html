@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GreenBin case study · Ameni Dhouib</title>
+  <meta name="description" content="GreenBin is a municipal platform for waste collection in Sfax. It maps 656 bins by fill level, builds a road route from the full ones, turns each round into a report with its CO₂ estimate, and gives each municipal role its own workspace.">
+  <meta property="og:title" content="GreenBin case study · Ameni Dhouib">
+  <meta property="og:description" content="Why send a truck to a bin that is still half empty?">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230f172a'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='white' text-anchor='middle'%3EAD%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var s = localStorage.getItem("theme");
+      var dark = s ? s === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      if (dark) document.documentElement.classList.add("dark");
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <!-- icon sprite (Lucide icons, ISC licence) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+      <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path pathLength="1" d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path pathLength="1" d="m9 11 3 3L22 4"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+      <symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol>
+      <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+      <symbol id="i-recycle" viewBox="0 0 24 24"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="owner" href="../index.html">Ameni Dhouib</a>
+      <nav aria-label="Sections">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../index.html#certificates">Certificates</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-icon" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="ic ic-moon"><use href="#i-moon"/></svg>
+          <svg class="ic ic-sun"><use href="#i-sun"/></svg>
+        </button>
+        <a class="btn btn-outline btn-sm" href="../assets/Ameni-Dhouib-CV.pdf" download>
+          <svg class="ic"><use href="#i-download"/></svg> CV
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="cs">
+    <article class="container">
+      <a class="cs-back" href="../index.html#p-greenbin"><svg class="ic"><use href="#i-arrow-left"/></svg> All projects</a>
+      <p><span class="cs-kicker">Case study</span></p>
+      <h1>GreenBin</h1>
+      <p class="cs-question">Why send a truck to a bin that is still half empty?</p>
+      <p class="cs-lead">GreenBin is a municipal platform for waste collection in Sfax. It maps 656 bins by fill level, builds a road route from the full ones, turns each round into a report with its CO₂ estimate, and gives each municipal role its own workspace.</p>
+      <div class="cs-actions">
+        <a class="btn" href="https://github.com/ameni-dhouib/GreenBin" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> Code on GitHub</a>
+      </div>
+
+      <dl class="cs-facts"><div class="card"><dt>Team</dt><dd>Built with Aya Rhouma and Ahmed Bouhamed for the XML course (MCSIA, ISIMS, 2025)</dd></div><div class="card"><dt>Data</dt><dd>8 XML files validated by one XSD schema: bins, rounds, vehicles, users, reports and more</dd></div><div class="card"><dt>Stack</dt><dd>Next.js 15, React 19, TypeScript, Tailwind CSS, Leaflet, OSRM routing, fast-xml-parser, UML</dd></div></dl>
+      <div class="cs-stats"><div class="card cs-stat"><p class="v">656</p><p class="l">bins on the map, coloured by fill level</p></div><div class="card cs-stat"><p class="v">7</p><p class="l">roles, each with its own workspace</p></div><div class="card cs-stat"><p class="v">8</p><p class="l">XML files, one XSD schema</p></div><div class="card cs-stat"><p class="v">1.4 kg</p><p class="l">of CO₂ estimated per km driven</p></div></div>
+
+      <figure class="cs-shot">
+        <a href="../assets/case-studies/greenbin-route.webp" target="_blank" rel="noopener" aria-label="Open the full-size image: GreenBin round leader map of central Sfax with full, half-full and empty bins, a blue road route through four selected full bins and turn-by-turn directions"><img src="../assets/case-studies/greenbin-route.webp" width="1600" height="919" loading="lazy" alt="GreenBin round leader map of central Sfax with full, half-full and empty bins, a blue road route through four selected full bins and turn-by-turn directions"></a>
+        <figcaption>The round leader's map, running on my laptop for this page: four full bins picked, a 4.8 km road route through them, and its directions. Red bins are full, orange half full, green empty.</figcaption>
+      </figure>
+      <figure class="cs-shot">
+        <a href="../assets/case-studies/greenbin-collection-points.webp" target="_blank" rel="noopener" aria-label="Open the full-size image: GreenBin municipal manager view of all 656 collection points across Sfax"><img src="../assets/case-studies/greenbin-collection-points.webp" width="1600" height="1000" loading="lazy" alt="GreenBin municipal manager view of all 656 collection points across Sfax"></a>
+        <figcaption>The municipal manager's view of all 656 collection points.</figcaption>
+      </figure>
+
+      <div class="cs-body">
+        <h2>The problem</h2>
+        <p>In Sfax, as in many cities, waste collection rounds follow a fixed plan. Nobody tracks how full each bin is, so trucks stop at half-empty bins while full ones overflow. The municipal services that plan the rounds, maintain the roads and answer citizens work from separate lists, and there is no record of what each crew actually did.</p>
+        <p>GreenBin puts all of it in one web platform: the collection points, the vehicles, the staff, the rounds and their reports, with a different workspace for each person involved.</p>
+
+        <h2>How it works</h2>
+        <ol class="cs-steps">
+          <li><strong>One XML data model.</strong> Bins, rounds, vehicles, users, reports, complaints, notifications and roadworks are stored as 8 XML files, all validated by one XSD schema. Next.js API routes read and write them with fast-xml-parser.</li>
+          <li><strong>A workspace per role.</strong> After login, each of the 7 roles lands on its own screen: municipal manager, round leader, administrator, environment manager, roads manager, worker and citizen.</li>
+          <li><strong>A live map of the bins.</strong> 656 collection points around Sfax are drawn on a Leaflet map, coloured by fill level: 218 full, 202 half full and 236 empty.</li>
+          <li><strong>Routes from the bins that matter.</strong> The round leader clicks the full bins. Each click recomputes a road route from the depot with the OSRM routing service, with its distance and turn-by-turn directions. Roadworks on the round's zone show up as warnings on the same map.</li>
+          <li><strong>A report at the end of the day.</strong> The round leader turns the route into a report: the bins collected, the crew present, the waste types and the distance, from which the CO₂ emitted is estimated (1.4 kg per km). The environment manager follows CO₂ per month and recyclable waste from these reports.</li>
+        </ol>
+
+        <h2>The round leader's day, step by step</h2>
+        <p>The recording below was made on my laptop for this page, with the test accounts in the project's data files. It is sped up 1.5 times.</p>
+      <figure class="cs-shot">
+        <a href="../assets/case-studies/greenbin-demo.webp" target="_blank" rel="noopener" aria-label="Open the full-size image: Screen recording of GreenBin: the round leader zooms into central Sfax, clicks four full bins, the route and directions update after each click, then the day report opens with the distance and CO2 already filled in"><img src="../assets/case-studies/greenbin-demo.webp" width="960" height="600" loading="lazy" alt="Screen recording of GreenBin: the round leader zooms into central Sfax, clicks four full bins, the route and directions update after each click, then the day report opens with the distance and CO2 already filled in"></a>
+        <figcaption>The round leader zooms in, picks four full bins (red), and the road route is recomputed after each click. The day report then opens with those bins and the route's distance and CO₂ filled in.</figcaption>
+      </figure>
+<div class="cs-shots-2">
+      <figure class="cs-shot">
+        <a href="../assets/case-studies/greenbin-report.webp" target="_blank" rel="noopener" aria-label="Open the full-size image: GreenBin day report form with the four selected bins and the route metrics: 4.75 km and 6.65 kg of CO2"><img src="../assets/case-studies/greenbin-report.webp" width="1600" height="662" loading="lazy" alt="GreenBin day report form with the four selected bins and the route metrics: 4.75 km and 6.65 kg of CO2"></a>
+        <figcaption>The day report: 4 bins, 4.75 km, 6.65 kg of CO₂, filled in from the route.</figcaption>
+      </figure>
+      <figure class="cs-shot">
+        <a href="../assets/case-studies/greenbin-co2.webp" target="_blank" rel="noopener" aria-label="Open the full-size image: GreenBin environment dashboard showing CO2 emissions per month built from the round reports"><img src="../assets/case-studies/greenbin-co2.webp" width="1600" height="1000" loading="lazy" alt="GreenBin environment dashboard showing CO2 emissions per month built from the round reports"></a>
+        <figcaption>The environment manager's view: CO₂ per month, built from the reports.</figcaption>
+      </figure>
+        </div>
+
+        <h2>Designing it</h2>
+        <p>The project followed the Unified Process: use cases first, one diagram per role, then sequence diagrams for the main flows (managing collection points, vehicles and rounds) and an entity class diagram. The class diagram became the XSD schema, and the schema became the XML files the app reads.</p>
+      <figure class="cs-shot">
+        <a href="../assets/case-studies/greenbin-class-diagram.webp" target="_blank" rel="noopener" aria-label="Open the full-size image: GreenBin UML class diagram: users and their roles, accounts, collection points, rounds, vehicles, reports, complaints, notifications and roadworks"><img src="../assets/case-studies/greenbin-class-diagram.webp" width="1585" height="1276" loading="lazy" alt="GreenBin UML class diagram: users and their roles, accounts, collection points, rounds, vehicles, reports, complaints, notifications and roadworks"></a>
+        <figcaption>The entity class diagram from the project report. Each class maps to an element of the XSD schema.</figcaption>
+      </figure>
+
+        <h2>Limits and next steps</h2>
+        <p>GreenBin was built for an XML course, so XML files were the point of the exercise. They would not hold a real city: every write rewrites a whole file, and two people saving at once can overwrite each other. These are the changes a production version would need:</p>
+        <ul>
+          <li>Move the data to a database, keeping the XSD as the exchange format with other municipal systems.</li>
+          <li>Hash the passwords and check logins on the server. Today the test accounts are stored in clear text and checked in the browser.</li>
+          <li>Run a routing server for the city instead of the public OSRM demo server.</li>
+          <li>Read fill levels from sensors in the bins instead of entering them by hand.</li>
+        </ul>
+        <p>The team's report also lists where AI fits next: predicting how much waste each area will produce from the season, events and history; detecting overflowing bins and illegal dumping with cameras on the trucks; predicting breakdowns of bins and vehicles; and a "what if" simulator for planning.</p>
+
+      </div>
+
+      <nav class="cs-next" aria-label="More case studies">
+        <a class="cs-back" href="../index.html#projects"><svg class="ic"><use href="#i-arrow-left"/></svg> Back to all projects</a>
+        <div><p class="label">Next case study</p><a class="next-link" href="pulseguard.html">PulseGuard <svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <p class="footer-name">Ameni Dhouib</p>
+        <p class="footer-copy">&copy; 2026 Ameni Dhouib. All rights reserved.</p>
+      </div>
+      <div class="footer-icons">
+        <a href="https://github.com/ameni-dhouib" target="_blank" rel="noopener" aria-label="GitHub profile"><svg class="ic ic-lg"><use href="#i-github"/></svg></a>
+        <a href="https://www.linkedin.com/in/ameni-dhouib-10a6b52a2/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg class="ic ic-lg"><use href="#i-linkedin"/></svg></a>
+        <a href="mailto:adhouib02@gmail.com" aria-label="Send an email"><svg class="ic ic-lg"><use href="#i-mail"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <script src="../case.js" defer></script>
+</body>
+</html>

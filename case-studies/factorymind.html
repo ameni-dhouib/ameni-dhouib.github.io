@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FactoryMind case study · Ameni Dhouib</title>
+  <meta name="description" content="FactoryMind builds a knowledge graph of a small plant on the W3C SOSA/SSN ontology, from PulseGuard&#x27;s real alerts and rules. An assistant translates plain-English questions into SPARQL, checks that each query is safe, runs it and shows its work.">
+  <meta property="og:title" content="FactoryMind case study · Ameni Dhouib">
+  <meta property="og:description" content="Can an engineer ask a factory a question in plain English?">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230f172a'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='white' text-anchor='middle'%3EAD%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var s = localStorage.getItem("theme");
+      var dark = s ? s === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      if (dark) document.documentElement.classList.add("dark");
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <!-- icon sprite (Lucide icons, ISC licence) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+      <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path pathLength="1" d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path pathLength="1" d="m9 11 3 3L22 4"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+      <symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol>
+      <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+      <symbol id="i-recycle" viewBox="0 0 24 24"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="owner" href="../index.html">Ameni Dhouib</a>
+      <nav aria-label="Sections">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../index.html#certificates">Certificates</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-icon" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="ic ic-moon"><use href="#i-moon"/></svg>
+          <svg class="ic ic-sun"><use href="#i-sun"/></svg>
+        </button>
+        <a class="btn btn-outline btn-sm" href="../assets/Ameni-Dhouib-CV.pdf" download>
+          <svg class="ic"><use href="#i-download"/></svg> CV
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="cs">
+    <article class="container">
+      <a class="cs-back" href="../index.html#p-factorymind"><svg class="ic"><use href="#i-arrow-left"/></svg> All projects</a>
+      <p><span class="cs-kicker">Case study</span></p>
+      <h1>FactoryMind</h1>
+      <p class="cs-question">Can an engineer ask a factory a question in plain English?</p>
+      <p class="cs-lead">FactoryMind builds a knowledge graph of a small plant on the W3C SOSA/SSN ontology, from PulseGuard's real alerts and rules. An assistant translates plain-English questions into SPARQL, checks that each query is safe, runs it and shows its work.</p>
+      <div class="cs-actions">
+        <a class="btn" href="https://github.com/ameni-dhouib/FactoryMind" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> Code on GitHub</a>
+      </div>
+
+      <dl class="cs-facts"><div class="card"><dt>Builds on</dt><dd>PulseGuard: its alert episodes and readable rules become nodes of the graph</dd></div><div class="card"><dt>Methods</dt><dd>Knowledge graph on SOSA/SSN, text-to-SPARQL with structured LLM output, query safety checks</dd></div><div class="card"><dt>Stack</dt><dd>Python, rdflib, SPARQL 1.1, Anthropic Claude API, Streamlit, pytest, GitHub Actions</dd></div></dl>
+      <div class="cs-stats"><div class="card cs-stat"><p class="v">1,890</p><p class="l">triples in the plant's knowledge graph</p></div><div class="card cs-stat"><p class="v">125</p><p class="l">alert episodes, 71 real faults and 54 false alarms</p></div><div class="card cs-stat"><p class="v">20</p><p class="l">benchmark questions with reference queries</p></div><div class="card cs-stat"><p class="v">55%</p><p class="l">accuracy of the offline template baseline</p></div></div>
+
+      <figure class="cs-shot">
+        <a href="../assets/case-studies/factorymind-question.webp" target="_blank" rel="noopener" aria-label="Open the full-size image: FactoryMind Streamlit chat: the question Which pump had the most false alarms, the generated SPARQL query and the answer P-101 with 31"><img src="../assets/case-studies/factorymind-question.webp" width="1600" height="1111" loading="lazy" alt="FactoryMind Streamlit chat: the question Which pump had the most false alarms, the generated SPARQL query and the answer P-101 with 31"></a>
+        <figcaption>FactoryMind running on my laptop for this page, with the offline template backend (no API key). The question becomes a SPARQL query over the graph, and the answer comes back as rows: pump P-101, 31 false alarms.</figcaption>
+      </figure>
+
+      <div class="cs-body">
+        <h2>The problem</h2>
+        <p>Alerts from a detector like PulseGuard pile up in tables. To answer a simple question such as "which pump had the most false alarms?", someone has to know where the data lives and how to write the query. Most maintenance engineers should not have to learn SPARQL to ask it.</p>
+        <p>FactoryMind turns those alerts into connected knowledge, a semantic graph of the plant, and puts an assistant on top that translates plain-English questions into queries, checks them, runs them and shows its work.</p>
+
+        <h2>The knowledge graph</h2>
+        <p>The ontology reuses the W3C SOSA/SSN vocabulary wherever it can (platforms, sensors, observed properties) and adds only what condition monitoring needs: plants, production lines, pumps, monitoring runs, fault types, alert episodes and the diagnostic rules that explain them.</p>
+        <div class="cs-table-wrap"><table class="cs-table">
+          <thead><tr><th>Content</th><th class="n">Count</th><th>Source</th></tr></thead>
+          <tbody>
+            <tr><td>Pumps / sensors</td><td class="n">5 / 40</td><td>simulated plant layout, 2 production lines</td></tr>
+            <tr><td>Monitoring runs</td><td class="n">33</td><td>real experiments from the SKAB pump testbed</td></tr>
+            <tr><td>Alert episodes</td><td class="n">125</td><td>71 real faults and 54 false alarms, produced by PulseGuard's autoencoder</td></tr>
+            <tr><td>Diagnostic rules</td><td class="n">3</td><td>extracted by PulseGuard's decision-tree surrogate</td></tr>
+            <tr><td>Triples</td><td class="n">1,890</td><td>rebuilt for this page</td></tr>
+          </tbody>
+        </table></div>
+        <p class="cs-note">What is real and what is simulated: the sensor data, faults, alerts and rules are real outputs of the SKAB testbed and the PulseGuard pipeline. SKAB is a single test rig, so to make the graph look like a plant, each family of experiments is assigned to one of 5 pumps on 2 lines.</p>
+
+        <h2>How the assistant answers</h2>
+        <ol class="cs-steps">
+          <li><strong>Grounding.</strong> The prompt contains the whole ontology plus the identifiers the model needs to write filters (pump tags, fault types, rule ids). It is the same for every question, so it is cached.</li>
+          <li><strong>Structured output.</strong> Claude must answer with JSON that matches a schema: <code>answerable</code>, <code>sparql</code>, <code>explanation</code>. Out-of-scope questions return <code>answerable: false</code> instead of an invented query.</li>
+          <li><strong>Safety check.</strong> Every generated query is parsed before it runs. Only SELECT and ASK are allowed, calls to remote endpoints are refused, and results are capped at 200 rows.</li>
+          <li><strong>Self-correction.</strong> If a query fails to parse or run, the error is sent back once and the model fixes its own query. This path is covered by the tests.</li>
+          <li><strong>Answer.</strong> A second, short call phrases the result in 1 to 3 sentences, using only the rows that came back. The query and the raw rows are always shown.</li>
+        </ol>
+
+        <h2>Evaluation</h2>
+        <p>A benchmark of 20 engineering questions with hand-written reference queries, in 6 categories. A generated query counts as correct if it returns the same answer as the reference.</p>
+        <div class="cs-table-wrap"><table class="cs-table">
+          <thead><tr><th>Backend</th><th class="n">Accuracy</th><th class="n">Lookup</th><th class="n">Aggregation</th><th class="n">Multi-hop</th><th class="n">Ranking</th><th class="n">Negation</th><th class="n">Yes/no</th></tr></thead>
+          <tbody>
+            <tr><td>Regex templates (offline baseline)</td><td class="n">55% (11/20)</td><td class="n">4/5</td><td class="n">5/8</td><td class="n">1/4</td><td class="n">1/1</td><td class="n">0/1</td><td class="n">0/1</td></tr>
+          </tbody>
+        </table></div>
+        <p>The templates handle the questions they were written for and fail on the rest, especially multi-hop questions, negation and yes/no questions. Closing that gap is the reason to use a language model. The Claude row is not filled in yet: running it takes an API key and the 20 questions cost a few cents.</p>
+
+        <h2>Next steps</h2>
+        <ul>
+          <li>Run the Claude backend on the benchmark and publish its scores next to the baseline.</li>
+          <li>Connect the graph to PulseGuard's warehouse live, so new alerts appear without rebuilding it.</li>
+        </ul>
+
+      </div>
+
+      <nav class="cs-next" aria-label="More case studies">
+        <a class="cs-back" href="../index.html#projects"><svg class="ic"><use href="#i-arrow-left"/></svg> Back to all projects</a>
+        <div><p class="label">Next case study</p><a class="next-link" href="claimsense.html">ClaimSense <svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <p class="footer-name">Ameni Dhouib</p>
+        <p class="footer-copy">&copy; 2026 Ameni Dhouib. All rights reserved.</p>
+      </div>
+      <div class="footer-icons">
+        <a href="https://github.com/ameni-dhouib" target="_blank" rel="noopener" aria-label="GitHub profile"><svg class="ic ic-lg"><use href="#i-github"/></svg></a>
+        <a href="https://www.linkedin.com/in/ameni-dhouib-10a6b52a2/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg class="ic ic-lg"><use href="#i-linkedin"/></svg></a>
+        <a href="mailto:adhouib02@gmail.com" aria-label="Send an email"><svg class="ic ic-lg"><use href="#i-mail"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <script src="../case.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ameni Dhouib · Software Engineering Student, Applied AI and Digital Twins</title>
+  <meta name="description" content="Ameni Dhouib, software engineering student at ISIMS (University of Sfax). Applied AI for machines and their digital twins: reinforcement learning, anomaly detection, knowledge graphs, computer vision, VR simulation.">
+  <meta property="og:title" content="Ameni Dhouib · Applied AI and Digital Twins">
+  <meta property="og:description" content="Software engineering student at ISIMS building AI for industrial machines and their digital twins.">
+  <meta property="og:image" content="assets/profile.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230f172a'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='white' text-anchor='middle'%3EAD%3C/text%3E%3C/svg%3E">
+  <script>
+    // set the theme before paint, like the reference site's theme-init
+    (function () {
+      var s = localStorage.getItem("theme");
+      var dark = s ? s === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      if (dark) document.documentElement.classList.add("dark");
+      // hide the hero until GSAP plays its entrance (removed after 1.5 s at the latest)
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("intro-pending");
+        setTimeout(function () { document.documentElement.classList.remove("intro-pending"); }, 1500);
+      }
+    })();
+  </script>
+  <script type="importmap">
+  { "imports": {
+      "three": "./vendor/three.module.min.js",
+      "three/addons/controls/OrbitControls.js": "./vendor/OrbitControls.js"
+  } }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- icon sprite (Lucide icons, ISC licence) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+      <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path pathLength="1" d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path pathLength="1" d="m9 11 3 3L22 4"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+      <symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol>
+      <symbol id="i-pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+      <symbol id="i-recycle" viewBox="0 0 24 24"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <p class="owner">Ameni Dhouib</p>
+      <nav aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+        <span class="nav-ind" aria-hidden="true"></span>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-icon" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="ic ic-moon"><use href="#i-moon"/></svg>
+          <svg class="ic ic-sun"><use href="#i-sun"/></svg>
+        </button>
+        <a class="btn btn-outline btn-sm" href="assets/Ameni-Dhouib-CV.pdf" download>
+          <svg class="ic"><use href="#i-download"/></svg> CV
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero container" id="top">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Hi, I'm <span class="primary">Ameni Dhouib</span></h1>
+          <p class="role">Software Engineering Student · Applied AI &amp; Digital Twins</p>
+          <p class="location"><svg class="ic"><use href="#i-pin"/></svg> Sousse, Tunisia · ISIMS, University of Sfax</p>
+          <p class="hero-desc">I build AI for machines and their digital twins: agents that learn to drive in simulation, detectors that catch pump faults and explain them, and assistants that answer engineers in plain language.</p>
+          <div class="btn-row">
+            <a class="btn" href="#projects">View my work</a>
+            <a class="btn btn-outline" href="#contact">Contact me</a>
+          </div>
+          <div class="icon-links">
+            <a href="https://github.com/ameni-dhouib" target="_blank" rel="noopener" aria-label="GitHub profile"><svg class="ic ic-lg"><use href="#i-github"/></svg></a>
+            <a href="https://www.linkedin.com/in/ameni-dhouib-10a6b52a2/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg class="ic ic-lg"><use href="#i-linkedin"/></svg></a>
+            <a href="mailto:adhouib02@gmail.com" aria-label="Send an email"><svg class="ic ic-lg"><use href="#i-mail"/></svg></a>
+          </div>
+        </div>
+        <div class="portrait" id="portrait">
+          <div class="hero3d" id="hero3d" aria-hidden="true"><div class="hero3d-labels"></div></div>
+          <div class="mascot" id="mascot" role="img" aria-label="Illustration of Ameni waving hello">
+            <img class="puppet-still" src="assets/mascot/parts/still.webp" width="600" height="864" alt="" fetchpriority="high">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section muted">
+      <div class="container">
+        <h2 class="reveal">About me</h2>
+        <div class="two-col">
+          <div class="card twin reveal">
+            <div class="twin-head">
+              <div>
+                <h3 class="twin-title">Pump P-101, live twin</h3>
+                <p class="twin-sub">3D twin and sensor signals from my PulseGuard detector</p>
+              </div>
+              <button class="btn btn-outline btn-sm" type="button" aria-pressed="false" id="twin-toggle">Pause</button>
+            </div>
+            <div class="twin3d" id="twin3d">
+              <p class="twin3d-hint">Drag to rotate · water slows when a valve closes</p>
+            </div>
+            <canvas id="twin-canvas" width="640" height="340" role="img" aria-label="Animated chart: flow-rate and vibration sensor signals with an anomaly score that crosses a threshold when a closed-valve fault is injected."></canvas>
+            <div class="twin-readout" aria-live="polite">
+              <div><span class="k">Flow rate</span><span class="v" id="ro-flow">–</span></div>
+              <div><span class="k">Anomaly score</span><span class="v" id="ro-score">–</span></div>
+              <div><span class="k">State</span><span class="v state" id="ro-state">Normal</span></div>
+            </div>
+            <p class="twin-rule" id="twin-rule">Watching 8 sensors. No rule has fired.</p>
+          </div>
+          <div class="about-text reveal">
+            <div class="journey-head">
+              <img class="about-photo" src="assets/profile.png" width="460" height="460" alt="Ameni Dhouib" loading="lazy">
+              <h3>My journey</h3>
+            </div>
+            <p>I'm a second-year Software Engineering student at ISIMS, ranked 6th of 70 in my cohort. This summer I worked on two research projects: training a reinforcement-learning agent inside a driving digital twin at PRINCE Lab, and adapting a medical foundation model without labels at CRNS Sfax.</p>
+            <p>Alongside research I build full applications with Spring Boot, Angular and Next.js, and I like projects where AI meets real machines: pumps, plants, workshops and cities. The live chart is a small replay of one of them: the threshold and rule R1 are the ones PulseGuard learned from real pump data.</p>
+            <ul class="quick-facts">
+              <li><svg class="ic"><use href="#i-award"/></svg> Ranked 6th of 70, Engineering cycle</li>
+              <li><svg class="ic"><use href="#i-globe"/></svg> English C2 · French C1 · Arabic native</li>
+              <li><svg class="ic"><use href="#i-users"/></svg> Co-founder of the Intelligent Systems Club</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section muted">
+      <div class="container">
+        <h2 class="reveal">Skills</h2>
+        <div class="skills-grid">
+          <div class="card reveal"><div class="card-body">
+            <div class="card-title-row"><svg class="ic muted-ic"><use href="#i-cpu"/></svg><h3>AI &amp; Machine Learning</h3></div>
+            <p class="muted-text small">Models I have trained, compared and explained.</p>
+            <div class="badges"><span class="badge">PyTorch</span><span class="badge">scikit-learn</span><span class="badge">XGBoost</span><span class="badge">Stable-Baselines3</span><span class="badge">Gymnasium</span><span class="badge">Hugging Face</span><span class="badge">Anomaly detection</span><span class="badge">Segmentation</span><span class="badge">NLP</span></div>
+          </div></div>
+          <div class="card reveal"><div class="card-body">
+            <div class="card-title-row"><svg class="ic muted-ic"><use href="#i-box"/></svg><h3>Digital Twins &amp; XR</h3></div>
+            <p class="muted-text small">Simulated worlds, machines and the data that mirrors them.</p>
+            <div class="badges"><span class="badge">Unity 6</span><span class="badge">C#</span><span class="badge">URP</span><span class="badge">OpenXR</span><span class="badge">MetaDrive</span><span class="badge">SOSA/SSN</span><span class="badge">Industrial IoT</span></div>
+          </div></div>
+          <div class="card reveal"><div class="card-body">
+            <div class="card-title-row"><svg class="ic muted-ic"><use href="#i-db"/></svg><h3>Data &amp; Knowledge</h3></div>
+            <p class="muted-text small">Pipelines, warehouses and graphs.</p>
+            <div class="badges"><span class="badge">Python</span><span class="badge">pandas</span><span class="badge">SQL</span><span class="badge">ETL</span><span class="badge">PostgreSQL</span><span class="badge">RDF / OWL</span><span class="badge">SPARQL</span><span class="badge">LLM APIs</span></div>
+          </div></div>
+          <div class="card reveal"><div class="card-body">
+            <div class="card-title-row"><svg class="ic muted-ic"><use href="#i-code"/></svg><h3>Software Engineering</h3></div>
+            <p class="muted-text small">Full-stack apps, tested and shipped.</p>
+            <div class="badges"><span class="badge">Java</span><span class="badge">Spring Boot</span><span class="badge">Angular</span><span class="badge">Next.js</span><span class="badge">TypeScript</span><span class="badge">FastAPI</span><span class="badge">C</span><span class="badge">Docker</span><span class="badge">GitHub Actions</span><span class="badge">UML</span><span class="badge">Scrum</span></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <div class="container">
+        <h2 class="reveal">Experience</h2>
+        <div class="experience">
+          <div class="exp reveal" id="x-rl">
+            <h3>AI Research Project Participant</h3>
+            <p class="muted-text">PRINCE Research Lab, University of Sousse · Jul – Sep 2026</p>
+            <p class="exp-topic">Reinforcement learning for autonomous navigation in digital-twin environments</p>
+            <ul>
+              <li>Built a six-stage pipeline (environment setup, scenario design, MDP formulation, PPO training, evaluation) for traffic-priority negotiation at MetaDrive intersections.</li>
+              <li>Trained a PPO agent with Stable-Baselines3 and Gymnasium, with custom observation and reward wrappers and a 59-dimensional observation space.</li>
+              <li>Read the training curves to find reward-shaping and premature-termination failures, then proposed fixes.</li>
+            </ul>
+          </div>
+          <div class="exp reveal" id="x-cv">
+            <h3>Research Intern</h3>
+            <p class="muted-text">CRNS, Digital Research Centre of Sfax · Jun – Jul 2026</p>
+            <ul>
+              <li>Adapted the BiomedParse foundation model (SEEM / X-Decoder) to retinal fundus images without labels, applying the MLMP test-time adaptation method (NeurIPS 2025) on the IDRiD dataset.</li>
+              <li>Built a memory-constrained pipeline with a multi-scale feature-entropy loss that runs on a single T4 GPU, targeting baseline gaps across five lesion classes.</li>
+            </ul>
+          </div>
+          <div class="exp reveal">
+            <h3>Co-Founder, Treasurer &amp; Software Instructor</h3>
+            <p class="muted-text">Intelligent Systems Club, ISIMS · 2026 – present</p>
+            <ul><li>Co-founded the club; I organise it as treasurer and teach software to its 82 members.</li></ul>
+          </div>
+          <div class="exp reveal">
+            <h3>Treasurer</h3>
+            <p class="muted-text">ISIMS Competitive Programming Club · 2025 – present</p>
+            <ul><li>Manage a 1,000 TND annual budget; co-organised two editions of Shinobi, the club's programming contest with 200+ participants.</li></ul>
+          </div>
+          <div class="exp reveal">
+            <h3>Engineering Degree in Software Engineering</h3>
+            <p class="muted-text">ISIMS, University of Sfax · 2025 – present</p>
+            <ul><li>Ranked 6th of 70. Modules: Machine Learning, Model-Driven Engineering, SOA &amp; Microservices, Cloud Computing, Business Intelligence, .NET. Before that: integrated preparatory programme in Computer Science and Multimedia at ISIMS (2023–2025).</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section muted">
+      <div class="container">
+        <h2 class="reveal">Projects</h2>
+        <div class="projects-grid">
+
+          <article class="card project reveal" id="p-pulseguard">
+            <div class="media"><img src="assets/pulseguard-metrics.png" width="1350" height="600" loading="lazy" alt="Bar chart comparing F1, precision and recall of Isolation Forest, PCA, autoencoder and the extracted rules on SKAB test data"></div>
+            <div class="card-body">
+              <h3>PulseGuard</h3>
+              <p class="project-q">How do you catch a pump fault when nobody labelled the data?</p>
+              <p class="muted-text">Finds faults in an industrial pump from 8 sensors without training labels, and explains every alarm with an IF/THEN rule. Autoencoder F1 = 0.74 on the SKAB benchmark; 3 extracted rules reproduce 86% of its decisions.</p>
+              <div class="badges"><span class="badge badge-outline">Python</span><span class="badge badge-outline">scikit-learn</span><span class="badge badge-outline">Autoencoder</span><span class="badge badge-outline">SQLite</span><span class="badge badge-outline">Streamlit</span></div>
+              <div class="btn-row"><a class="btn btn-sm" href="case-studies/pulseguard.html">Case study</a><a class="btn btn-sm btn-outline" href="https://github.com/ameni-dhouib/PulseGuard" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> Code</a></div>
+            </div>
+          </article>
+
+          <article class="card project reveal" id="p-factorymind">
+            <div class="media media-code" aria-hidden="true"><pre><span class="c">&gt; How many alerts did each pump raise?</span>
+SELECT ?tag (COUNT(?a) AS ?alerts) WHERE {
+  ?a a sf:AlertEpisode ; sf:raisedOn ?m .
+  ?m sf:tag ?tag .
+} GROUP BY ?tag ORDER BY DESC(?alerts)
+<span class="c">P-101  69   P-102  20   P-202  17</span></pre></div>
+            <div class="card-body">
+              <h3>FactoryMind</h3>
+              <p class="project-q">Can an engineer ask a factory a question in plain English?</p>
+              <p class="muted-text">A W3C SOSA/SSN knowledge graph of a plant's pumps, sensors, faults and alerts, with an LLM assistant that turns plain-English questions into safe SPARQL and shows its work. Fed by PulseGuard's alerts.</p>
+              <div class="badges"><span class="badge badge-outline">rdflib</span><span class="badge badge-outline">SPARQL</span><span class="badge badge-outline">Claude API</span><span class="badge badge-outline">Knowledge graphs</span><span class="badge badge-outline">Streamlit</span></div>
+              <div class="btn-row"><a class="btn btn-sm" href="case-studies/factorymind.html">Case study</a><a class="btn btn-sm btn-outline" href="https://github.com/ameni-dhouib/FactoryMind" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> Code</a></div>
+            </div>
+          </article>
+
+          <article class="card project reveal" id="p-claimsense">
+            <div class="media"><img src="assets/claimsense.png" width="1050" height="540" loading="lazy" alt="Chart of review work saved at 90% fraud recall for each ClaimSense model"></div>
+            <div class="card-body">
+              <h3>ClaimSense</h3>
+              <p class="project-q">Which insurance claims deserve a human look first?</p>
+              <p class="muted-text">Ranks insurance claims by fraud risk from French free text (typed, PDF or OCR scan) plus claim data. The deployed TF-IDF + XGBoost model saves 49% of review work at 90% fraud recall; fine-tuned CamemBERT was compared and documented.</p>
+              <div class="badges"><span class="badge badge-outline">XGBoost</span><span class="badge badge-outline">CamemBERT</span><span class="badge badge-outline">OCR</span><span class="badge badge-outline">FastAPI</span><span class="badge badge-outline">Spring Boot</span><span class="badge badge-outline">Angular</span></div>
+              <div class="btn-row"><a class="btn btn-sm" href="case-studies/claimsense.html">Case study</a><a class="btn btn-sm btn-outline" href="https://github.com/ameni-dhouib/ClaimSense" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> Code</a></div>
+            </div>
+          </article>
+
+          <article class="card project reveal" id="p-vr">
+            <div class="media media-icon" aria-hidden="true"><svg class="ic"><use href="#i-box"/></svg><span>Unity 6 · OpenXR · Meta Quest</span></div>
+            <div class="card-body">
+              <h3>CarpentryWorkshopVR</h3>
+              <p class="project-q">How do you practise on a CNC machine before touching a real one?</p>
+              <p class="muted-text">A virtual-reality carpentry workshop for training: operate a CNC machine with automatic and manual SVG-based engraving, use hand tools, assemble parts and follow safety procedures.</p>
+              <div class="badges"><span class="badge badge-outline">Unity 6</span><span class="badge badge-outline">C#</span><span class="badge badge-outline">URP</span><span class="badge badge-outline">OpenXR</span><span class="badge badge-outline">VR</span></div>
+              <div class="btn-row"><a class="btn btn-sm" href="https://github.com/ameni-dhouib/carpentry-workshop-simulator" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> Code</a></div>
+            </div>
+          </article>
+
+          <article class="card project reveal" id="p-greenbin">
+            <div class="media media-icon" aria-hidden="true"><svg class="ic"><use href="#i-recycle"/></svg><span>Municipality of Sfax</span></div>
+            <div class="card-body">
+              <h3>GreenBin</h3>
+              <p class="project-q">Why send a truck to a bin that is still half empty?</p>
+              <p class="muted-text">Smart waste collection: live map of container fill levels, optimised collection routes by fill level and vehicle capacity, and reports on fuel use and CO₂ emissions.</p>
+              <div class="badges"><span class="badge badge-outline">Next.js</span><span class="badge badge-outline">React</span><span class="badge badge-outline">XML/XSD</span><span class="badge badge-outline">Route optimisation</span></div>
+              <div class="btn-row"><a class="btn btn-sm" href="case-studies/greenbin.html">Case study</a><a class="btn btn-sm btn-outline" href="https://github.com/ameni-dhouib/GreenBin" target="_blank" rel="noopener"><svg class="ic"><use href="#i-github"/></svg> Code</a></div>
+            </div>
+          </article>
+
+          <article class="card project reveal" id="p-smarttender">
+            <div class="media media-icon" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg><span>ARSII AI Night Challenge 2025</span></div>
+            <div class="card-body">
+              <h3>SmartTenderAI</h3>
+              <p class="project-q">Which public tenders is a company actually eligible for?</p>
+              <p class="muted-text">Built during a hackathon night: reads the public tenders on TUNEPS, Tunisia's e-procurement portal, and ranks them by a company's profile and eligibility.</p>
+              <div class="badges"><span class="badge badge-outline">Web scraping</span><span class="badge badge-outline">AI ranking</span><span class="badge badge-outline">Python</span></div>
+              <div class="btn-row"><span class="badge badge-secondary">Hackathon project</span></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section id="certificates" class="section">
+      <div class="container">
+        <h2 class="reveal">Certificates &amp; Competitions</h2>
+        <div class="cert-grid">
+          <div class="card cert reveal">
+            <a class="media media-cert" href="assets/certs/nvidia-fundamentals-of-deep-learning.webp" target="_blank" rel="noopener" aria-label="Open the NVIDIA certificate full size"><img src="assets/certs/nvidia-fundamentals-of-deep-learning.webp" width="817" height="740" loading="lazy" alt="NVIDIA Certificate of Competency awarded to Ameni Dhouib for Fundamentals of Deep Learning, issued October 3, 2026"></a>
+            <div class="card-body"><h3>Fundamentals of Deep Learning</h3><p class="muted-text">NVIDIA Deep Learning Institute · October 2026</p><p class="cert-id">Certification ID: DD9q-Qm7TrajiV9ZG5-23Q</p></div>
+          </div>
+          <div class="card cert reveal">
+            <div class="media media-icon" aria-hidden="true"><svg class="ic"><use href="#i-activity"/></svg></div>
+            <div class="card-body"><h3>AI and IoT Crash Course Workshop</h3><p class="muted-text">DAAD</p></div>
+          </div>
+          <div class="card cert reveal">
+            <div class="media media-icon" aria-hidden="true"><svg class="ic"><use href="#i-globe"/></svg></div>
+            <div class="card-body"><h3>English C2</h3><p class="muted-text">EF SET, 2026</p></div>
+          </div>
+        </div>
+        <div class="card competitions reveal">
+          <div class="card-body">
+            <div class="card-title-row"><svg class="ic muted-ic"><use href="#i-award"/></svg><h3>Competitions</h3></div>
+            <div class="badges"><span class="badge">IEEEXtreme 2024</span><span class="badge">IEEEXtreme 2025</span><span class="badge">IEEE Technova 2.0 (2026)</span><span class="badge">ARSII AI Night Challenge 2025</span><span class="badge">CPC Shinobi 2024</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section muted">
+      <div class="container">
+        <h2 class="reveal">Let's talk</h2>
+        <p class="contact-lead reveal">I'm applying to IC DT-P and AI-ENGAGE for 2026–27, and I'm happy to walk you through any repository on a call. Pick a book.</p>
+        <div class="shelf reveal">
+<svg class="plant plant-vine" viewBox="0 0 100 180" aria-hidden="true"><path class="pot" d="M14 44 H86 L78 88 H22Z"/><circle class="pot-dot" cx="38" cy="66" r="3"/><circle class="pot-dot" cx="50" cy="70" r="3"/><circle class="pot-dot" cx="62" cy="66" r="3"/><path class="vine" d="M14 44 C2 52 4 70 2 92 C0 116 4 140 0 172"/><path class="vine" d="M86 44 C98 52 96 72 98 94 C100 116 96 132 99 152"/><g transform="translate(6 60) rotate(-170) scale(1)"><path class="leaf" d="M0 0 C-9 -6 -10 -18 0 -24 C10 -18 9 -6 0 0Z"/><path class="vein" d="M0 -3 L0 -19"/></g><g transform="translate(0 82) rotate(-200) scale(0.95)"><path class="leaf" d="M0 0 C-9 -6 -10 -18 0 -24 C10 -18 9 -6 0 0Z"/><path class="vein" d="M0 -3 L0 -19"/></g><g transform="translate(4 104) rotate(-160) scale(0.9)"><path class="leaf" d="M0 0 C-9 -6 -10 -18 0 -24 C10 -18 9 -6 0 0Z"/><path class="vein" d="M0 -3 L0 -19"/></g><g transform="translate(-2 126) rotate(-200) scale(0.9)"><path class="leaf" d="M0 0 C-9 -6 -10 -18 0 -24 C10 -18 9 -6 0 0Z"/><path class="vein" d="M0 -3 L0 -19"/></g><g transform="translate(2 148) rotate(-165) scale(0.85)"><path class="leaf" d="M0 0 C-9 -6 -10 -18 0 -24 C10 -18 9 -6 0 0Z"/><path class="vein" d="M0 -3 L0 -19"/></g><g transform="translate(-1 168) rotate(-195) scale(0.8)"><path class="leaf" d="M0 0 C-9 -6 -10 -18 0 -24 C10 -18 9 -6 0 0Z"/><path class="vein" d="M0 -3 L0 -19"/></g><g transform="translate(94 56) rotate(170) scale(1)"><path class="leaf" d="M0 0 C-9 -6 -10 -18 0 -24 C10 -18 9 -6 0 0Z"/><path class="vein" d="M0 -3 L0 -19"/></g><g transform="translate(100 80) rotate(200) scale(0.95)"><path class="leaf" d="M0 0 C-9 -6 -10 -18 0 -24 C10 -18 9 -6 0 0Z"/><path class="vein" d="M0 -3 L0 -19"/></g><g transform="translate(96 102) rotate(160) scale(0.9)"><path class="leaf" d="M0 0 C-9 -6 -10 -18 0 -24 C10 -18 9 -6 0 0Z"/><path class="vein" d="M0 -3 L0 -19"/></g><g transform="translate(102 124) rotate(195) scale(0.9)"><path class="leaf" d="M0 0 C-9 -6 -10 -18 0 -24 C10 -18 9 -6 0 0Z"/><path class="vein" d="M0 -3 L0 -19"/></g><g transform="translate(98 146) rotate(165) scale(0.85)"><path class="leaf" d="M0 0 C-9 -6 -10 -18 0 -24 C10 -18 9 -6 0 0Z"/><path class="vein" d="M0 -3 L0 -19"/></g><g transform="translate(30 40) rotate(-35) scale(1)"><path class="leaf" d="M0 0 C-9 -6 -10 -18 0 -24 C10 -18 9 -6 0 0Z"/><path class="vein" d="M0 -3 L0 -19"/></g><g transform="translate(44 38) rotate(-8) scale(1)"><path class="leaf" d="M0 0 C-9 -6 -10 -18 0 -24 C10 -18 9 -6 0 0Z"/><path class="vein" d="M0 -3 L0 -19"/></g><g transform="translate(58 38) rotate(12) scale(1)"><path class="leaf" d="M0 0 C-9 -6 -10 -18 0 -24 C10 -18 9 -6 0 0Z"/><path class="vein" d="M0 -3 L0 -19"/></g><g transform="translate(72 40) rotate(38) scale(1)"><path class="leaf" d="M0 0 C-9 -6 -10 -18 0 -24 C10 -18 9 -6 0 0Z"/><path class="vein" d="M0 -3 L0 -19"/></g><g transform="translate(22 44) rotate(-70) scale(0.9)"><path class="leaf" d="M0 0 C-9 -6 -10 -18 0 -24 C10 -18 9 -6 0 0Z"/><path class="vein" d="M0 -3 L0 -19"/></g><g transform="translate(80 44) rotate(70) scale(0.9)"><path class="leaf" d="M0 0 C-9 -6 -10 -18 0 -24 C10 -18 9 -6 0 0Z"/><path class="vein" d="M0 -3 L0 -19"/></g><g transform="translate(50 36) rotate(0) scale(0.95)"><path class="leaf" d="M0 0 C-9 -6 -10 -18 0 -24 C10 -18 9 -6 0 0Z"/><path class="vein" d="M0 -3 L0 -19"/></g><path class="pot-rim" d="M10 40 H90 V50 H10Z"/></svg>
+          <div class="books">
+            <a aria-label="GitHub profile" class="book book-lean" href="https://github.com/ameni-dhouib" target="_blank" rel="noopener" style="--c:#1f2329;--h:11.5rem">
+              <span class="book-label" aria-hidden="true">GitHub</span><svg class="ic"><use href="#i-github"/></svg>
+            </a>
+            <a aria-label="LinkedIn profile" class="book" href="https://www.linkedin.com/in/ameni-dhouib-10a6b52a2/" target="_blank" rel="noopener" style="--c:#0a66c2;--h:12.5rem">
+              <span class="book-label" aria-hidden="true">LinkedIn</span><svg class="ic"><use href="#i-linkedin"/></svg>
+            </a>
+            <a aria-label="Email adhouib02@gmail.com" class="book" href="mailto:adhouib02@gmail.com" style="--c:#d9483b;--h:12rem">
+              <span class="book-label" aria-hidden="true">Email</span><svg class="ic"><use href="#i-mail"/></svg>
+            </a>
+            <a aria-label="Download CV (PDF)" class="book book-light" href="assets/Ameni-Dhouib-CV.pdf" download style="--c:#e9dcc0;--h:11rem">
+              <span class="book-label" aria-hidden="true">CV</span><svg class="ic"><use href="#i-download"/></svg>
+            </a>
+          </div>
+          <svg class="plant plant-round" viewBox="0 0 120 160" aria-hidden="true">
+            <path class="stem" d="M60 112 Q48.0 78.4 30 56"/><circle class="leaf" cx="30" cy="56" r="15"/><circle class="vein-dot" cx="30" cy="56" r="2"/><path class="stem" d="M60 112 Q60.0 68.80000000000001 60 40"/><circle class="leaf" cx="60" cy="40" r="16"/><circle class="vein-dot" cx="60" cy="40" r="2"/><path class="stem" d="M60 112 Q72.0 79.6 90 58"/><circle class="leaf" cx="90" cy="58" r="15"/><circle class="vein-dot" cx="90" cy="58" r="2"/><path class="stem" d="M60 112 Q52.8 94.0 42 82"/><circle class="leaf" cx="42" cy="82" r="12"/><circle class="vein-dot" cx="42" cy="82" r="2"/><path class="stem" d="M60 112 Q68.0 95.2 80 84"/><circle class="leaf" cx="80" cy="84" r="12"/><circle class="vein-dot" cx="80" cy="84" r="2"/><path class="stem" d="M60 112 Q44.0 97.6 18 88"/><circle class="leaf" cx="18" cy="88" r="10"/><circle class="vein-dot" cx="18" cy="88" r="2"/><path class="stem" d="M60 112 Q76.0 98.8 102 90"/><circle class="leaf" cx="102" cy="90" r="10"/><circle class="vein-dot" cx="102" cy="90" r="2"/>
+            <path class="pot pot-clay" d="M30 112 H90 L84 154 H36Z"/>
+            <path class="pot-rim pot-clay" d="M26 106 H94 V116 H26Z"/>
+            <circle class="pot-flower" cx="60" cy="134" r="5"/>
+          </svg>
+          <div class="plank" aria-hidden="true"><span class="bracket bracket-l"></span><span class="bracket bracket-r"></span></div>
+        </div>
+        <p class="shelf-note reveal"><svg class="ic"><use href="#i-pin"/></svg> Sousse, Tunisia · <a href="mailto:adhouib02@gmail.com">adhouib02@gmail.com</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <p class="footer-name">Ameni Dhouib</p>
+        <p class="footer-copy">&copy; 2026 Ameni Dhouib. All rights reserved.</p>
+      </div>
+      <div class="footer-icons">
+        <a href="https://github.com/ameni-dhouib" target="_blank" rel="noopener" aria-label="GitHub profile"><svg class="ic ic-lg"><use href="#i-github"/></svg></a>
+        <a href="https://www.linkedin.com/in/ameni-dhouib-10a6b52a2/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg class="ic ic-lg"><use href="#i-linkedin"/></svg></a>
+        <a href="mailto:adhouib02@gmail.com" aria-label="Send an email"><svg class="ic ic-lg"><use href="#i-mail"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="main.js" defer></script>
+  <script type="module" src="twin3d.js"></script>
+  <script type="module" src="hero3d.js"></script>
+  <script src="mascot.js" defer></script>
+  <script src="sitter.js" defer></script>
+</body>
+</html>
