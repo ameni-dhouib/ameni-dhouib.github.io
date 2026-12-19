@@ -271,7 +271,13 @@ SELECT ?tag (COUNT(?a) AS ?alerts) WHERE {
           </article>
 
           <article class="card project reveal" id="p-vr">
-            <div class="media media-icon" aria-hidden="true"><svg class="ic"><use href="#i-box"/></svg><span>Unity 6 · OpenXR · Meta Quest</span></div>
+            <a class="media media-clip" href="assets/case-studies/carpentry-demo.webp" target="_blank" rel="noopener" aria-label="Open the CarpentryWorkshopVR demo clip">
+              <picture>
+                <source media="(prefers-reduced-motion: reduce)" srcset="assets/case-studies/carpentry-poster.webp">
+                <img src="assets/case-studies/carpentry-demo.webp" width="768" height="361" loading="lazy" alt="CarpentryWorkshopVR running in Unity: walking into the workshop, choosing a logo on the CNC control panel, then the CNC machine engraving it into a wooden board">
+              </picture>
+              <span class="clip-tag">Demo, sped up</span>
+            </a>
             <div class="card-body">
               <h3>CarpentryWorkshopVR</h3>
               <p class="project-q">How do you practise on a CNC machine before touching a real one?</p>

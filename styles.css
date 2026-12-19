@@ -241,6 +241,10 @@ h3 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
 .project .btn-row { margin-top: 1rem; }
 .media { aspect-ratio: 16 / 9; background: hsl(var(--muted)); display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .media img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.media-clip { position: relative; background: #000; }
+.media-clip picture { display: block; width: 100%; height: 100%; }
+.media-clip img { object-fit: cover; background: #000; }
+.clip-tag { position: absolute; left: .6rem; bottom: .6rem; padding: .15rem .5rem; border-radius: 4px; background: rgb(0 0 0 / .65); color: #fff; font-size: .75rem; }
 .media-icon { flex-direction: column; gap: .75rem; color: hsl(var(--muted-foreground)); font-size: .875rem; }
 .media-icon .ic { width: 3.5rem; height: 3.5rem; stroke-width: 1.5; color: hsl(var(--foreground) / .8); }
 .media-code { background: hsl(var(--chart-bg)); justify-content: flex-start; padding: 1.25rem 1.5rem; }
