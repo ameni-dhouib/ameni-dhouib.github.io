@@ -1,4 +1,4 @@
-// 3D view of pump P-101, driven by the same simulated stream as the 2D chart in main.js.
+// Generic 3D pump (not a real machine), driven by the same simulated stream as the 2D chart in main.js.
 // Water particles move through the transparent pipes at a speed set by the flow rate,
 // the coupling spins, the motor shakes with vibration, and the sensors turn red when R1 fires.
 // Three.js loads only when the card comes near the viewport, and renders only while visible.
