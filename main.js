@@ -226,7 +226,7 @@ document.documentElement.classList.add("js");
     root.classList.remove("intro-pending");
 
     // 2. headings and text: batched fade-up as they enter
-    const tilted = ".projects-grid .card, .more-grid .card, .skills-grid .card, .cert-grid .card";
+    const tilted = ".projects-grid .card, .skills-grid .card, .cert-grid .card";
     gsap.set(".reveal", { autoAlpha: 0, y: 12 });
     ScrollTrigger.batch(gsap.utils.toArray(".reveal").filter((el) => !el.matches(tilted)), {
       start: "top 88%",
@@ -234,12 +234,12 @@ document.documentElement.classList.add("js");
       onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.5, ease, stagger: 0.06, overwrite: true }),
     });
     // cards tip up in 3D from their bottom edge, like panels being raised
-    gsap.set(tilted, { autoAlpha: 0, y: 16 });
+    gsap.set(tilted, { y: 28, rotationX: 16, transformPerspective: 900, transformOrigin: "50% 100%" });
     ScrollTrigger.batch(tilted, {
       start: "top 92%",
       once: true,
       onEnter: (batch) => gsap.to(batch, {
-        autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.06, overwrite: true,
+        autoAlpha: 1, y: 0, rotationX: 0, duration: 0.8, ease: "power3.out", stagger: 0.08, overwrite: true,
         clearProps: "transform", // hand the transform back to the pointer tilt
       }),
     });
@@ -270,6 +270,7 @@ document.documentElement.classList.add("js");
   if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const targets = [
+    ...[...document.querySelectorAll(".project")].map((el) => ({ el, max: 6, lift: 6 })),
     { el: document.getElementById("portrait"), max: 8, lift: 0 },
   ].filter((t) => t.el);
 
