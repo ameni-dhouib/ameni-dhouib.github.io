@@ -3,6 +3,7 @@
 Static site (HTML, CSS, vanilla JS). No build step.
 
 - `index.html` – all content
+- `world.html`, `world.css`, `world.js` – walk mode: the mascot walks down a street where each building is a project (arrow keys, scroll, drag or tap; day and night follow the site theme; `world.html#p-pulseguard` starts at a building)
 - `styles.css` – design tokens and layout (light and dark follow the visitor's system setting)
 - `main.js` – live pump signal chart, theme switch, nav underline, and GSAP motion (hero entrance, scroll reveals, experience line, checkmarks)
 - `assets/mascot/parts/` – the hero mascot as a cut-out puppet: one webp per piece (hair, head, eyelids, laugh, torso, legs, arms, waving hand), `rig.json` with each piece's position and the joint pivots, and `still.webp`, a flat image shown while the pieces load and for reduced motion
