@@ -464,3 +464,4 @@ h3 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
 @media (hover: hover) and (pointer: fine) { .exp-video:hover .play { background: #c00; transform: scale(1.06); } }
 .exp-video:active .play { transform: scale(.96); }
 .exp-video:focus-visible { outline: 3px solid var(--trace); outline-offset: 2px; }
+.exp-gallery-2 { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
