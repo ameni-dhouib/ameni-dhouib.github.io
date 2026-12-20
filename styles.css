@@ -438,7 +438,7 @@ h3 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
 .hero-meta dd { margin: .125rem 0 0; font-size: .9375rem; font-weight: 500; }
 
 /* experience entries with a figure beside them */
-#experience .experience { max-width: 72rem; }
+#experience .experience, #student-life .experience { max-width: 72rem; }
 .exp-fig { display: grid; gap: 1.25rem; }
 @media (min-width: 900px) { .exp-fig { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: 2rem; align-items: start; } }
 .exp-media { margin: 0; }
