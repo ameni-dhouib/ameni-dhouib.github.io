@@ -76,11 +76,11 @@
     let run = 1;
     if (pause > 0) { pause -= dt; run = 0; }
     else {
-      x += dir * Math.max(110, track.clientWidth * 0.14) * dt;
-      if (x > max) { x = max; dir = -1; pause = 0.9; }
-      if (x < min) { x = min; dir = 1; pause = 0.9; }
+      x += dir * Math.max(38, track.clientWidth * 0.04) * dt;
+      if (x > max) { x = max; dir = -1; pause = 2.2; }
+      if (x < min) { x = min; dir = 1; pause = 2.2; }
     }
-    phase += dt * 15 * run;
+    phase += dt * 8 * run;
     pose(Math.sin(phase), run);
     place();
     raf = visible ? requestAnimationFrame(tick) : 0;
