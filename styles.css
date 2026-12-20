@@ -173,9 +173,6 @@ h3 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
 .about-text > * + * { margin-top: 1.25rem; }
 .about-text h3 { font-size: 1.5rem; line-height: 2rem; }
 .about-text p { color: hsl(var(--muted-foreground)); }
-.quick-facts { list-style: none; padding: 0; display: grid; gap: .75rem; }
-.quick-facts li { display: flex; align-items: center; gap: .75rem; }
-.quick-facts .ic { width: 1.25rem; height: 1.25rem; color: hsl(var(--muted-foreground)); }
 
 .twin { padding: 1.25rem; }
 .twin-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; margin-bottom: .75rem; }
@@ -288,8 +285,6 @@ h3 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
 .mascot.is-ready .pp-frame { opacity: 1; }
 .pp-frame img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; }
 .pp-j { position: absolute; inset: 0; }
-.journey-head { display: flex; align-items: center; gap: 1rem; }
-.about-photo { width: 4.5rem; height: 4.5rem; border-radius: 9999px; object-fit: cover; border: 2px solid hsl(var(--ink)); box-shadow: 3px 3px 0 hsl(var(--ink)); }
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -547,3 +542,14 @@ h3 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
 .cert-chip:active { translate: 1px 1px; box-shadow: 2px 2px 0 hsl(var(--ink)); }
 .cert-chip:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
 .exp-media .exp-video { max-width: none; margin-top: 0; }
+
+/* ---------- About: portrait and story ---------- */
+.about { display: grid; gap: 2rem; max-width: 62rem; margin: 0 auto; align-items: center; }
+@media (min-width: 768px) { .about { grid-template-columns: 15rem minmax(0, 1fr); gap: 3.5rem; } }
+.about-portrait { width: min(15rem, 70vw); height: min(15rem, 70vw); aspect-ratio: 1; object-fit: cover; border-radius: 24px; border: 2px solid hsl(var(--ink)); box-shadow: 6px 6px 0 hsl(var(--ink)); justify-self: center; }
+.about .about-text p { font-size: 1.0625rem; line-height: 1.7; max-width: 62ch; }
+/* ---------- Projects: live PulseGuard demo ---------- */
+.featured { margin-bottom: 3rem; }
+.featured-text > * + * { margin-top: 1rem; }
+.featured-text h3 { font-size: 1.5rem; line-height: 2rem; }
+.featured-text p { color: hsl(var(--muted-foreground)); max-width: 52ch; }

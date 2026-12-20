@@ -94,12 +94,8 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <h1>Ameni Dhouib</h1>
-          <p class="hero-lead">I build AI for machines and their digital twins.</p>
-          <p class="hero-desc">Agents that learn to drive in simulation, detectors that catch pump faults and explain them, and assistants that answer engineers in plain language.</p>
-          <dl class="hero-meta">
-            <div><dt>Studying</dt><dd>Software engineering, ISIMS, University of Sfax</dd></div>
-            <div><dt>Based in</dt><dd>Sfax, Tunisia</dd></div>
-          </dl>
+          <p class="hero-lead">I build AI that learns from simulations and real machines.</p>
+          <p class="hero-desc">Second-year software engineering student at ISIMS, University of Sfax, looking for research internships in digital twins and applied AI.</p>
           <div class="btn-row">
             <a class="btn" href="#projects">See projects</a>
             <a class="btn btn-outline" href="assets/Ameni-Dhouib-CV.pdf" download><svg class="ic"><use href="#i-download"/></svg>Download CV</a>
@@ -123,38 +119,13 @@
     <section id="about" class="section muted">
       <div class="container">
         <h2 class="reveal">About me</h2>
-        <div class="two-col">
-          <div class="card twin reveal">
-            <div class="twin-head">
-              <div>
-                <h3 class="twin-title">Pump P-101, live twin</h3>
-                <p class="twin-sub">3D twin and sensor signals from my PulseGuard detector</p>
-              </div>
-              <button class="btn btn-outline btn-sm" type="button" aria-pressed="false" id="twin-toggle">Pause</button>
-            </div>
-            <div class="twin3d" id="twin3d">
-              <p class="twin3d-hint">Drag to rotate · water slows when a valve closes</p>
-            </div>
-            <canvas id="twin-canvas" width="640" height="340" role="img" aria-label="Animated chart: flow-rate and vibration sensor signals with an anomaly score that crosses a threshold when a closed-valve fault is injected."></canvas>
-            <div class="twin-readout" aria-live="polite">
-              <div><span class="k">Flow rate</span><span class="v" id="ro-flow">–</span></div>
-              <div><span class="k">Anomaly score</span><span class="v" id="ro-score">–</span></div>
-              <div><span class="k">State</span><span class="v state" id="ro-state">Normal</span></div>
-            </div>
-            <p class="twin-rule" id="twin-rule">Watching 8 sensors. No rule has fired.</p>
-          </div>
-          <div class="about-text reveal">
-            <div class="journey-head">
-              <img class="about-photo" src="assets/profile.png" width="460" height="460" alt="Ameni Dhouib" loading="lazy">
-              <h3>My journey</h3>
-            </div>
-            <p>I'm a second-year Software Engineering student at ISIMS, ranked 6th of 70 in my cohort. This summer I worked on two research projects: training a reinforcement-learning agent inside a driving digital twin at PRINCE Lab, and adapting a medical foundation model without labels at CRNS Sfax.</p>
-            <p>Alongside research I build full applications with Spring Boot, Angular and Next.js, and I like projects where AI meets real machines: pumps, plants, workshops and cities. The live chart is a small replay of one of them: the threshold and rule R1 are the ones PulseGuard learned from real pump data.</p>
-            <ul class="quick-facts">
-              <li><svg class="ic"><use href="#i-award"/></svg> Ranked 6th of 70, Engineering cycle</li>
-              <li><svg class="ic"><use href="#i-globe"/></svg> English C2 · French C1 · Arabic native</li>
-              <li><svg class="ic"><use href="#i-users"/></svg> Co-founder of the Intelligent Systems Club</li>
-            </ul>
+        <div class="about reveal">
+          <img class="about-portrait" src="assets/profile.png" width="460" height="460" alt="Ameni Dhouib" loading="lazy">
+          <div class="about-text">
+            <h3>My journey</h3>
+            <p>I joined ISIMS in 2023 through its integrated preparatory programme in computer science and moved on to the software engineering cycle in 2025. The projects that pull me in are the ones where a model has to work on something real: a pump, a car in simulation, a scan from a hospital.</p>
+            <p>I like building the whole loop, not only the model: the data pipeline, the backend that serves it and the interface people actually use. That is how PulseGuard, GreenBin and SmartTender were made.</p>
+            <p>I work in Arabic, French and English, and in spring 2027 I will spend a semester at the Universidad de Jaén in Spain through Erasmus+.</p>
           </div>
         </div>
       </div>
@@ -227,6 +198,33 @@
     <section id="projects" class="section muted">
       <div class="container">
         <h2 class="reveal">Projects</h2>
+        <div class="featured two-col">
+          <div class="card twin reveal">
+            <div class="twin-head">
+              <div>
+                <h3 class="twin-title">Pump P-101, live twin</h3>
+                <p class="twin-sub">3D twin and sensor signals from my PulseGuard detector</p>
+              </div>
+              <button class="btn btn-outline btn-sm" type="button" aria-pressed="false" id="twin-toggle">Pause</button>
+            </div>
+            <div class="twin3d" id="twin3d">
+              <p class="twin3d-hint">Drag to rotate · water slows when a valve closes</p>
+            </div>
+            <canvas id="twin-canvas" width="640" height="340" role="img" aria-label="Animated chart: flow-rate and vibration sensor signals with an anomaly score that crosses a threshold when a closed-valve fault is injected."></canvas>
+            <div class="twin-readout" aria-live="polite">
+              <div><span class="k">Flow rate</span><span class="v" id="ro-flow">–</span></div>
+              <div><span class="k">Anomaly score</span><span class="v" id="ro-score">–</span></div>
+              <div><span class="k">State</span><span class="v state" id="ro-state">Normal</span></div>
+            </div>
+            <p class="twin-rule" id="twin-rule">Watching 8 sensors. No rule has fired.</p>
+          </div>
+          <div class="featured-text reveal">
+            <h3>PulseGuard, running live</h3>
+            <p>A small replay of PulseGuard watching pump P-101. The anomaly threshold and rule R1 are the ones it learned from real pump data: when a valve closes, the flow drops, the score crosses the line and the rule fires.</p>
+            <p>Drag the pump to turn it, or pause the signals to read them.</p>
+            <div class="btn-row"><a class="btn btn-sm" href="case-studies/pulseguard.html">Read the case study</a></div>
+          </div>
+        </div>
         <div class="projects-grid">
 
           <article class="card project reveal" id="p-pulseguard">

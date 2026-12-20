@@ -244,7 +244,7 @@ document.documentElement.classList.add("js");
       }),
     });
 
-    // the 3D pump turns a little as you scroll through About (read by twin3d.js)
+    // the 3D pump turns a little as you scroll past it (read by twin3d.js)
     ScrollTrigger.create({
       trigger: ".twin", start: "top bottom", end: "bottom top",
       onUpdate: (self) => { window.__twinScroll = self.progress; },
