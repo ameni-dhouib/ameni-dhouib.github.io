@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Walk through my work · Ameni Dhouib</title>
+  <meta name="description" content="Walk down a small engineering street where every building is one of Ameni Dhouib's projects: pump fault detection, a factory knowledge graph, insurance fraud ranking, VR training and more.">
+  <meta property="og:title" content="Walk through my work · Ameni Dhouib">
+  <meta property="og:description" content="An interactive street of projects in applied AI and digital twins.">
+  <meta property="og:image" content="assets/profile.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230f172a'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='white' text-anchor='middle'%3EAD%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var s = localStorage.getItem("theme");
+      var dark = s ? s === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      if (dark) document.documentElement.classList.add("dark");
+    })();
+  </script>
+  <link rel="stylesheet" href="world.css">
+</head>
+<body>
+  <a class="skip" href="index.html">Skip to the reading version</a>
+
+  <header class="w-bar">
+    <a class="w-name" href="index.html">Ameni Dhouib</a>
+    <nav class="w-actions" aria-label="Site">
+      <div class="w-menu">
+        <button class="w-btn" id="work-btn" type="button" aria-expanded="false" aria-controls="work-list">Work</button>
+        <ul class="w-list" id="work-list" hidden></ul>
+      </div>
+      <button class="w-btn" type="button" data-go="contact">Contact</button>
+      <a class="w-btn" href="assets/Ameni-Dhouib-CV.pdf" download>CV</a>
+      <a class="w-btn" href="index.html">Read mode</a>
+      <button class="w-btn w-icon" id="sky-toggle" type="button" aria-label="Switch to night">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="i-moon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main class="scene" id="scene" aria-label="A street of projects. Use the left and right arrow keys, scroll, or press Tab to move between buildings.">
+    <div class="sky" aria-hidden="true">
+      <div class="stars"></div>
+      <div class="sun"></div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="layer layer-clouds" id="l-clouds" aria-hidden="true"></div>
+      <div class="layer layer-far" id="l-far" aria-hidden="true"></div>
+      <div class="layer layer-mid" id="l-mid" aria-hidden="true"></div>
+      <div class="layer layer-street" id="l-street">
+        <div class="road" aria-hidden="true"></div>
+        <div class="intro" id="intro">
+          <h1>Ameni Dhouib</h1>
+          <p class="intro-lead">I build AI for machines and their digital twins.</p>
+          <p class="intro-how">Walk with the arrow keys, scroll, or tap a building.</p>
+        </div>
+        <div id="spots"></div>
+        <div class="walker" id="walker" aria-hidden="true">
+          <div class="walker-shadow"></div>
+          <img class="walker-still" src="assets/mascot/parts/still.webp" width="600" height="864" alt="">
+        </div>
+      </div>
+      <div class="layer layer-front" id="l-front" aria-hidden="true"></div>
+    </div>
+
+    <section class="card" id="card" aria-live="polite" hidden>
+      <p class="card-kind" id="card-kind"></p>
+      <h2 id="card-title"></h2>
+      <p class="card-q" id="card-q"></p>
+      <p class="card-body" id="card-body"></p>
+      <div class="card-links" id="card-links"></div>
+    </section>
+
+    <div class="pad" aria-hidden="true">
+      <button class="pad-btn" type="button" data-dir="-1" tabindex="-1"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button class="pad-btn" type="button" data-dir="1" tabindex="-1"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+    <ol class="map" id="map" aria-label="Street map"></ol>
+  </main>
+
+  <noscript><p class="noscript">This walk needs JavaScript. <a href="index.html">Read the portfolio instead.</a></p></noscript>
+
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="world.js" defer></script>
+</body>
+</html>
