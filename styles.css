@@ -436,3 +436,13 @@ h3 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
 .hero-meta { margin: 1.75rem 0 0; display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; }
 .hero-meta dt { font-size: .8125rem; color: hsl(var(--muted-foreground)); }
 .hero-meta dd { margin: .125rem 0 0; font-size: .9375rem; font-weight: 500; }
+
+/* experience entries with a figure beside them */
+#experience .experience { max-width: 72rem; }
+.exp-fig { display: grid; gap: 1.25rem; }
+@media (min-width: 900px) { .exp-fig { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: 2rem; align-items: start; } }
+.exp-media { margin: 0; }
+.exp-media a { display: block; border: 2px solid hsl(var(--ink)); border-radius: 6px; overflow: hidden; background: #fff; box-shadow: 4px 4px 0 hsl(var(--ink)); }
+.exp-media img { display: block; width: 100%; height: auto; }
+.exp-media figcaption { margin-top: .5rem; font-size: .8125rem; color: hsl(var(--muted-foreground)); }
+.exp-wide { grid-column: 1 / -1; }

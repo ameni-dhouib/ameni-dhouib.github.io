@@ -194,7 +194,8 @@
       <div class="container">
         <h2 class="reveal">Experience</h2>
         <div class="experience">
-          <div class="exp reveal" id="x-rl">
+          <div class="exp exp-fig reveal" id="x-rl">
+            <div class="exp-text">
             <h3>AI Research Project Participant</h3>
             <p class="muted-text">PRINCE Research Lab, University of Sousse · Jul – Sep 2026</p>
             <p class="exp-topic">Reinforcement learning for autonomous navigation in digital-twin environments</p>
@@ -203,14 +204,20 @@
               <li>Trained a PPO agent with Stable-Baselines3 and Gymnasium, with custom observation and reward wrappers and a 59-dimensional observation space.</li>
               <li>Read the training curves to find reward-shaping and premature-termination failures, then proposed fixes.</li>
             </ul>
+            </div>
+            <figure class="exp-media"><a href="assets/experience/metadrive-ppo.webp" target="_blank" rel="noopener"><img src="assets/experience/metadrive-ppo.webp" width="507" height="386" loading="lazy" alt="MetaDrive simulator: a car driving on a multi-lane highway among other vehicles, with steering, throttle, brake and speed gauges"></a><figcaption>A MetaDrive driving scene from the project.</figcaption></figure>
           </div>
-          <div class="exp reveal" id="x-cv">
+          <div class="exp exp-fig reveal" id="x-cv">
+            <div class="exp-text">
             <h3>Research Intern</h3>
             <p class="muted-text">CRNS, Digital Research Centre of Sfax · Jun – Jul 2026</p>
             <ul>
               <li>Adapted the BiomedParse foundation model (SEEM / X-Decoder) to retinal fundus images without labels, applying the MLMP test-time adaptation method (NeurIPS 2025) on the IDRiD dataset.</li>
               <li>Built a memory-constrained pipeline with a multi-scale feature-entropy loss that runs on a single T4 GPU, targeting baseline gaps across five lesion classes.</li>
             </ul>
+            </div>
+            <figure class="exp-media"><a href="assets/experience/idrid-mlmp-dice.webp" target="_blank" rel="noopener"><img src="assets/experience/idrid-mlmp-dice.webp" width="680" height="305" loading="lazy" alt="Bar chart of mean Dice for BiomedParse on 10 IDRiD images, before MLMP and after MLMP with two text-encoder methods, for five classes: MA, HE, EX, SE and optic disc"></a><figcaption>Mean Dice on 10 IDRiD images, before and after MLMP.</figcaption></figure>
+            <figure class="exp-media exp-wide"><a href="assets/experience/idrid-mlmp-examples.webp" target="_blank" rel="noopener"><img src="assets/experience/idrid-mlmp-examples.webp" width="1097" height="201" loading="lazy" alt="Hard exudates on one fundus image: the original, the prediction before MLMP, the prediction after MLMP, and the ground truth"></a><figcaption>Hard exudates (EX) on one image: original, before MLMP, after MLMP, ground truth.</figcaption></figure>
           </div>
         </div>
       </div>
