@@ -2,7 +2,7 @@
    Certificates (.media-cert) keep their normal link behaviour. */
 (function () {
   const IMG = /\.(webp|png|jpe?g|gif|avif)(\?.*)?$/i;
-  const isPic = (a) => a && IMG.test(a.getAttribute('href') || '') && !a.closest('.media-cert');
+  const isPic = (a) => a && IMG.test(a.getAttribute('href') || '') && !a.closest('.media-cert, .mosaic');
 
   const css = `
   .lb { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 3.5rem 1rem 3rem;
@@ -70,7 +70,7 @@
 
   function open(a) {
     if (!box) build();
-    const scope = a.closest('.exp-gallery, .exp-fig, .gallery, figure, section') || document.body;
+    const scope = a.closest('.spread-grid, .exp-gallery, .exp-fig, .gallery, figure, section') || document.body;
     group = [...scope.querySelectorAll('a[href]')].filter(isPic);
     if (!group.includes(a)) group = [a];
     prev.hidden = next.hidden = group.length < 2;
