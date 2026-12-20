@@ -549,7 +549,15 @@ h3 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
 .about-portrait { width: min(15rem, 70vw); height: min(15rem, 70vw); aspect-ratio: 1; object-fit: cover; border-radius: 24px; border: 2px solid hsl(var(--ink)); box-shadow: 6px 6px 0 hsl(var(--ink)); justify-self: center; }
 .about .about-text p { font-size: 1.0625rem; line-height: 1.7; max-width: 62ch; }
 /* ---------- Projects: live PulseGuard demo ---------- */
-.featured { margin-bottom: 3rem; }
-.featured-text > * + * { margin-top: 1rem; }
+.featured { display: grid; gap: 1.5rem; margin-bottom: 3rem; }
+@media (min-width: 1100px) { .featured { grid-template-columns: 17rem minmax(0, 1fr); gap: 2.5rem; align-items: center; } }
+.featured-text > * + * { margin-top: .75rem; }
 .featured-text h3 { font-size: 1.5rem; line-height: 2rem; }
-.featured-text p { color: hsl(var(--muted-foreground)); max-width: 52ch; }
+.featured-text p { color: hsl(var(--muted-foreground)); max-width: 60ch; font-size: .9375rem; }
+.featured-text .btn-row { margin-top: 1rem; }
+.twin-body { display: grid; gap: .75rem; }
+@media (min-width: 900px) {
+  .twin-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+  .twin-body .twin3d { aspect-ratio: auto; height: 100%; min-height: 13rem; margin-bottom: 0; }
+}
+.twin-signals { min-width: 0; }
